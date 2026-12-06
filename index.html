@@ -18,10 +18,10 @@
     --wa:#D64545;      /* verdict: wrong answer */
     --tle:#E0932C;     /* verdict: pending/TLE */
     --blue:#2456C9;    /* CF "expert" rating blue — primary accent */
-    --gray:#8A8F87;    /* CF "newbie" rating gray */
+    --gray:#525B53;    /* accessible muted gray */
   }
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth;scroll-padding-top:76px;}
   body{
     margin:0;
     background:var(--paper);
@@ -152,10 +152,15 @@
 
   /* problems strip */
   .problems{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;}
-  .problem-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;}
+  .problem-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;
+    text-decoration:none;display:flex;flex-direction:column;transition:border-color .15s, transform .15s;
+  }
+  .problem-card:hover{border-color:var(--blue);transform:translateY(-2px);}
   .problem-card .pid{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--blue);font-weight:700;}
-  .problem-card h4{margin:6px 0 8px;font-size:1rem;}
-  .problem-card p{margin:0;color:var(--sub);font-size:0.86rem;}
+  .problem-card h3{margin:6px 0 8px;font-size:1rem;font-family:'Inter',sans-serif;}
+  .problem-card p{margin:0 0 12px;color:var(--sub);font-size:0.86rem;flex:1;}
+  .problem-card .p-link{font-family:'JetBrains Mono',monospace;font-size:0.76rem;color:var(--blue);font-weight:600;}
 
   /* ---------- FOOTER ---------- */
   footer{border-top:1px solid var(--line);padding:48px 40px;}
@@ -169,12 +174,13 @@
     .hero{grid-template-columns:1fr;}
     .about-grid{grid-template-columns:1fr;}
     .stat-cards{grid-template-columns:1fr 1fr;}
+    .stat-card:nth-child(3){grid-column:span 2;}
     .log-row{grid-template-columns:1fr;gap:6px;}
     .log-row.head{display:none;}
     .log-row a.view{margin-top:6px;}
     section{padding:64px 22px;}
-    nav{padding:14px 20px;}
-    .navlinks{display:none;}
+    nav{padding:12px 20px;flex-wrap:wrap;gap:10px;}
+    .navlinks{order:3;width:100%;flex-wrap:wrap;gap:8px 16px;padding-top:8px;border-top:1px solid var(--line);font-size:0.84rem;}
   }
 </style>
 </head>
@@ -186,9 +192,11 @@
     <a href="#about">About</a>
     <a href="#log">Submission Log</a>
     <a href="#problems">Problems</a>
+    <a href="https://abhayyadav0090.github.io/portfolio/" target="_blank" rel="noopener">Portfolio ↗</a>
+    <a href="https://abhayyadav0090.github.io/portfolio2/" target="_blank" rel="noopener">Portfolio 2 ↗</a>
   </div>
   <a class="btn" href="https://github.com/abhayyadav0090/Codes" target="_blank" rel="noopener">
-    ⌥ View Repo
+    View Repo ↗
   </a>
 </nav>
 
@@ -241,7 +249,7 @@
   </div>
   <div class="log">
     <div class="log-row head">
-      <div>Platform</div><div>What's there</div><div>Files</div><div>Status</div><div></div>
+      <div>Platform</div><div>Files</div><div>Language</div><div>Status</div><div></div>
     </div>
 
     <div class="log-row">
@@ -331,21 +339,24 @@
   <div class="kicker">03 — A Few Solved Problems</div>
   <h2>Off the CodeForces shelf</h2>
   <div class="problems">
-    <div class="problem-card">
+    <a class="problem-card" href="https://github.com/abhayyadav0090/Codes/blob/main/CodeForces/71A.cpp" target="_blank" rel="noopener">
       <div class="pid">71A</div>
-      <h4>Way Too Long Words</h4>
+      <h3>Way Too Long Words</h3>
       <p>Abbreviate any word over 10 letters to first–count–last. Classic string warm-up.</p>
-    </div>
-    <div class="problem-card">
+      <span class="p-link">View C++ ↗</span>
+    </a>
+    <a class="problem-card" href="https://github.com/abhayyadav0090/Codes/blob/main/CodeForces/231A.cpp" target="_blank" rel="noopener">
       <div class="pid">231A</div>
-      <h4>Team</h4>
+      <h3>Team</h3>
       <p>Count problems a team agrees on solving — majority vote across three opinions.</p>
-    </div>
-    <div class="problem-card">
+      <span class="p-link">View C++ ↗</span>
+    </a>
+    <a class="problem-card" href="https://github.com/abhayyadav0090/Codes/blob/main/CodeForces/282A.cpp" target="_blank" rel="noopener">
       <div class="pid">282A</div>
-      <h4>Bit++</h4>
+      <h3>Bit++</h3>
       <p>Parse a sequence of ++X / X-- style statements and track the running value.</p>
-    </div>
+      <span class="p-link">View C++ ↗</span>
+    </a>
   </div>
 </section>
 
@@ -353,10 +364,13 @@
   <div class="footer-inner">
     <div class="footer-note">© 2026 Abhay Yadav · logged from the terminal, one submission at a time</div>
     <div class="footer-links">
-      <a href="https://github.com/abhayyadav0090" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/abhay-yadav-6923742b5/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/abhayyadav0090" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/abhay-yadav-6923742b5/" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a href="mailto:abhayyadav19955@gmail.com">Email</a>
-      <a href="https://abhayyadav0090.github.io/portfolio2/" target="_blank" rel="noopener">Portfolio</a>
+      <a href="https://abhayyadav0090.github.io/portfolio/" target="_blank" rel="noopener">Portfolio ↗</a>
+      <a href="https://abhayyadav0090.github.io/portfolio2/" target="_blank" rel="noopener">Portfolio 2 ↗</a>
+      <a href="https://abhayyadav0090.github.io/MERN-Practice/" target="_blank" rel="noopener">MERN Practice ↗</a>
+      <a href="https://abhayyadav0090.github.io/All-Projects/" target="_blank" rel="noopener">All Projects ↗</a>
     </div>
   </div>
 </footer>
@@ -382,39 +396,53 @@
   ];
 
   const body = document.getElementById('termBody');
-  let html = "";
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let li = 0, ci = 0;
 
-  function typeChar(){
-    if(li >= lines.length){
-      const v = document.createElement('div');
-      v.id = 'verdictLine';
-      v.innerHTML = 'Verdict: <span class="v-ac">Accepted ✓</span>';
-      body.appendChild(v);
-      requestAnimationFrame(()=> v.classList.add('show'));
-      return;
-    }
-    const line = lines[li];
-    if(ci === 0){
+  function showVerdict(){
+    const v = document.createElement('div');
+    v.id = 'verdictLine';
+    v.innerHTML = 'Verdict: <span class="v-ac">Accepted ✓</span>';
+    body.appendChild(v);
+    requestAnimationFrame(()=> v.classList.add('show'));
+  }
+
+  if(reducedMotion){
+    lines.forEach(line=>{
       const div = document.createElement('div');
       div.className = line.cls || "";
-      div.innerHTML = "";
-      div.dataset.full = line.t;
+      div.innerHTML = line.t;
       body.appendChild(div);
+    });
+    showVerdict();
+  } else {
+    function typeChar(){
+      if(li >= lines.length){
+        showVerdict();
+        return;
+      }
+      const line = lines[li];
+      if(ci === 0){
+        const div = document.createElement('div');
+        div.className = line.cls || "";
+        div.innerHTML = "";
+        div.dataset.full = line.t;
+        body.appendChild(div);
+      }
+      const current = body.lastElementChild;
+      const full = current.dataset.full;
+      if(ci <= full.length){
+        current.innerHTML = full.slice(0, ci) + '<span class="cursor"></span>';
+        ci++;
+        setTimeout(typeChar, full.length === 0 ? 40 : 8 + Math.random()*14);
+      } else {
+        current.innerHTML = full;
+        li++; ci = 0;
+        setTimeout(typeChar, 40);
+      }
     }
-    const current = body.lastElementChild;
-    const full = current.dataset.full;
-    if(ci <= full.length){
-      current.innerHTML = full.slice(0, ci) + '<span class="cursor"></span>';
-      ci++;
-      setTimeout(typeChar, full.length === 0 ? 40 : 8 + Math.random()*14);
-    } else {
-      current.innerHTML = full;
-      li++; ci = 0;
-      setTimeout(typeChar, 40);
-    }
+    typeChar();
   }
-  typeChar();
 </script>
 
 </body>
