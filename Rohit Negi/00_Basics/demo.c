@@ -1,3 +1,9 @@
+/*
+Program: Calculate value of exponent and count digits
+Author: Abhay Yadav
+Date: 17/11/2026
+*/
+
 #include <stdio.h>
 #include <math.h>
 
