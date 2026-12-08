@@ -1,0 +1,22 @@
+=>> What is Byte addressable?
+
+Byte Addressable Memory: A memory system in which each byte (8 bits) has a unique address.
+
+Imagine memory as a row of boxes:
+
+1000      1001      1002      1003
+A         B         C         D
+1 Byte    1 Byte    1 Byte    1 Byte
+
+Each box has its own unique memory address.
+
+Here:
+- Address 1000 stores 1 byte.
+- Address 1001 stores 1 byte.
+- Address 1002 stores 1 byte.
+- Address 1003 stores 1 byte.
+Remember: In byte-addressable memory, each address refers to exactly 1 byte (8 bits).
+
+Byte addressable memory is a memory organization in which each memory location is assigned a unique address and each location stores 1 byte (8 bits) of data.
+
+Example: If the address is 1000, the next byte will be stored at address 1001.
